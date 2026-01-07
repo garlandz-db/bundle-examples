@@ -45,8 +45,9 @@ object Main {
     } else {
       println("Running outside Databricks")
       DatabricksSession.builder()
-        .serverless()
-        .validateSession(false)
+{{if eq .compute_type "serverless"}}        .serverless()
+{{else}}        .clusterId("{{.cluster_id}}")
+{{end}}        .validateSession(false)
         .addCompiledArtifacts(Main.getClass.getProtectionDomain.getCodeSource.getLocation.toURI)
         .getOrCreate()
     }

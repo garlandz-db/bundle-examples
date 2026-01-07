@@ -15,10 +15,24 @@
       "default": "serverless",
       "order": 2
     },
+    "cluster_id": {
+      "skip_prompt_if": {
+        "properties": {
+          "compute_type": {
+            "const": "serverless"
+          }
+        }
+      },
+      "type": "string",
+      "description": "\nPlease provide the cluster ID for the standard cluster.\ncluster_id",
+      "order": 3,
+      "pattern": "^\\w+$",
+      "pattern_match_failure_message": "Please enter a valid cluster ID."
+    },
     "artifacts_dest_path": {
       "type": "string",
       "description": "\nPlease provide the Unity Catalog volume destination path in Databricks where the directory will be created containing the JAR and other artifacts to store.{{if eq .compute_type \"standard cluster\"}}\nNote: your admin must allowlist the volume JAR path you specify for your workspace (see https://docs.databricks.com/en/data-governance/unity-catalog/manage-privileges/allowlist.html){{end}}\nartifacts_dest_path [example: /Volumes/abcdef1234567890]",
-      "order": 3,
+      "order": 4,
       "pattern": "^/Volumes(?:/[a-z0-9_-]+)+/?$",
       "pattern_match_failure_message": "Please enter a valid path like /Volumes/my-folder/. Only lowercase letters, numbers, dashes, and underscores are allowed in folder names."
     },
@@ -28,7 +42,7 @@
       "pattern": "^\\w*$",
       "pattern_match_failure_message": "Invalid catalog name.",
       "description": "\nPlease provide an initial catalog{{if eq (default_catalog) \"\"}} (leave blank when not using Unity Catalog){{end}}.\ndefault_catalog",
-      "order": 4
+      "order": 5
     },
     "personal_schemas": {
       "type": "string",
@@ -37,7 +51,7 @@
         "yes, use a schema based on the current user name during development",
         "no, use a shared schema during development"
       ],
-      "order": 5
+      "order": 6
     },
     "shared_schema": {
       "skip_prompt_if": {
@@ -52,7 +66,7 @@
       "pattern": "^\\w+$",
       "pattern_match_failure_message": "Invalid schema name.",
       "description": "\nPlease provide an initial schema during development.\ndefault_schema",
-      "order": 6
+      "order": 7
     }
   }
 }
